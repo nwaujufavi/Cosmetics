@@ -1,0 +1,38 @@
+.chi{
+    background-color: purple;
+    width: 10px;
+    padding: 50px;
+    margin-top: 30px;
+    color: snow;
+}
+.fav{
+    display: flex;
+    gap: 20px;
+     flex-direction: row;
+    /* FLEX DIRECTION THERE IS ROW-REVERSE AND ROW AND COLUMN AND COLUMN-REVERSE */
+    flex-wrap: wrap-reverse;
+    /* FLEX-WRAP IS FOR THE RESPONSIVENESS OF A WEBSITE, TO ADJUST TO ANY SCREEN IS BEEN GIVEN TO */
+     justify-content: space-evenly;
+     /* JUSTIFY-CONTENT can be center, flex-start,flex-end, space-inbetween, space-around, space-evenly */
+    align-items: flex-start;
+    height: 80vh;
+    /* ALIGN- ITEMS works with height could be flex-end, flex-start,  */
+}
+
+/* LINEAR GRFADIENT is used for mixing two colors and it must be a background color not as a color, it could be horizontally, vertically or diagonal */
+.com{
+    background-image: conic-gradient(red 45deg,blue 90deg,yellow 220deg);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-top: 30px;
+    /* To get a perfect circle, your height and width must be the same px even after the border-radius is 50% */
+}
+body{
+    /* background-image: linear-gradient(to right,blue,yellow,green); */
+    /* You can move to the right, left, top or bottom */
+/* RADIAL GRADIENT is for mixing colors in circles and its rarely used and it has only 2 sahpes,that is circle and eclipse */
+/* to make your border round use BORDER-RADIUS 50% */
+/* CONIC-GRADIENT is used for pie-charts and the rest */
+background-image: radial-gradient(rgb(42, 165, 108),rgb(251, 255, 0), rgb(255, 0, 238));
+}

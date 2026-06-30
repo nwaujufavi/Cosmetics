@@ -1,0 +1,29 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    background: linear-gradient(to right,#5f9cff, #b833ff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.login-box{
+    background: #fff;
+    padding: 25px;
+    width: 300px;
+    border-radius: 5px;
+    position: relative;
+    text-align: center;
+}
+.fa-xmark{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+h2{
+    margin-bottom: 20px;
+}

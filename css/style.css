@@ -1,0 +1,45 @@
+/* *{
+    margin: 0px;
+    padding: 0px;
+} */
+
+
+/* .body{
+    background-image: url("img1.jpg");
+    background position: right ,left,center,top,bottom
+    background-size: cover or contain
+    background-repeat: no repeat or repeat
+    background-attachment: scroll{move along with the scroll} or fixed{for it not to move}
+    background color; rgb(186,117,)url...,no repeat,right
+} */ 
+
+/* border style: dotted
+border width: 20px this is for the thickness of the border
+border color: red
+border: dotted 20px red (a summary)
+border radius is for a curved edgeabout 10px*50% is for a circular shape/ */
+/* The biggest section in the website is the HERO PAGE */
+
+.body { 
+  background-color: powderblue;
+}
+h1 {
+  color: palevioletred;
+}
+p {
+  color: burlywood;
+}
+   /* padding-top
+  padding-right
+  padding bottom
+  padding-left
+  padding 45px 20px 50px 8px{ when its just 2 figures it affects "upndown d 1st fig and sides or leftnryt for d 2nd figures BUT if it's 3figures, the first is for the top and the middle is for the sides while the third number is for the botton border OR IF ITS 2 ITS FOR THE VERTICAL AXIS THEN SEC OND 2 FOR THE HORIZONTAL AXIS}
+  text decoration:- overline,underline, line through for cancellation,none
+  text align -center
+  text -transform: capitalize
+  text indent is for a little space before starting to write
+  letter-spacing-- for the letters to have space 
+  line height is basically the space between each line of text
+  Word spacing is spacing between each words
+  text shadow is for the shadow under a text:- 2px 3px red. 
+A FLEX PROPERTY CONVERTS AN INLINE ELEMENT TO A BLOCK ELEMENT */

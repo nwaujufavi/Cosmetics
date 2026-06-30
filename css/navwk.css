@@ -1,0 +1,49 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+.navbar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+ }
+ .navbar ul li {
+    display: inline-flex;
+    padding: 15px 20px;
+ }
+ .navbar ul li a{
+    text-decoration: none;
+ }
+ .logo{
+    line-height: 0.9;
+ }
+ .but{
+      background-color: snow;
+      width: 150px;
+      height: 35px;
+ }
+ .Hero{
+    background-image: url("/images/atallblueskyscrapper.jpg");
+    height: 90vh;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    background-attachment: fixed;
+    flex-direction: column;
+    justify-content: center;
+    
+ }
+ /* .sub{
+    padding: 200px;
+    text-align: center;
+    color: red;
+ }
+ .sub p{
+    padding: 4px 0 20px 0;
+ } */
+ .set{
+    background-color: transparent;
+      width: 150px;
+      height: 35px;
+ }
+.Hero h1{}

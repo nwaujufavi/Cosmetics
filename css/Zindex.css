@@ -1,0 +1,43 @@
+.container{
+    position: relative;
+}
+.gray{
+    width: 200px;
+    height: 200px;
+    background-color: green;
+    position: absolute;
+    z-index: 2;
+}
+.green{
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+}
+.box{
+    background-color: blue;
+    padding: 20px;
+     display: inline;
+    background-color: blueviolet;
+}
+.hope{
+    background-color: rgb(242, 103, 126);
+     padding: 20px;
+    display: block;
+    margin: 10px;
+}
+.img1{
+    width: 100px;
+    height: 100px;
+    float: left;
+}
+img:hover{
+    opacity: 0.9;
+}
+
+/* .hope{
+    display: inline;
+    background-color: blueviolet;
+} */

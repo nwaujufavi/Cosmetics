@@ -1,0 +1,45 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+nav{
+    background-color: orangered;
+    color: snow;
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    /* justify-content: center;  */
+}
+ul{
+    display: flex;
+    margin: 0 150px;
+    list-style: none;
+}
+ul li{
+        padding: 0 20px;
+}
+ul li a{
+    color: snow;
+    font-size: 20px;
+    text-decoration: none;
+}
+ul li a:hover{
+    background-color: black;
+    color: yellow;
+}
+.Hero{
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("/images/img4.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+}
+.Hero h1{
+      color: wheat;
+      font-size: 60px;
+}
+.Hero p{
+    color: blue;
+} 

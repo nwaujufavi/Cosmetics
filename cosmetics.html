@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glowora — Reveal Your Natural Glow</title>
+
+<!-- Bootstrap & Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --red:        #b3122c;   /* primary brand red */
+    --red-deep:   #7a0d1f;   /* hover / deep accent */
+    --red-soft:   #e89aa4;   /* soft rose for borders/illustration tones */
+    --blush:      #fbe6e8;   /* light tinted background */
+    --cream:      #fffaf7;   /* page background */
+    --ink:        #2a1416;   /* near-black warm text */
+    --ink-soft:   #6b4a4d;   /* muted text */
+    --gold:       #c79a4b;   /* accent for ratings/labels */
+    --line:       #f1dadd;   /* hairline border */
+    --white:      #ffffff;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.font-display{
+    font-family:'Playfair Display', serif;
+  }
+  a{text-decoration:none;}
+  .text-red{color:var(--red);}
+  .bg-red{background:var(--red);}
+  .text-muted-soft{color:var(--ink-soft);}
+
+  /* ===== Navbar ===== */
+  .navbar-glowora{
+    background:var(--cream);
+    padding:1.1rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-mark{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:1.5rem;
+    letter-spacing:.5px;
+    color:var(--ink);
+  }
+  .brand-mark i{ color:var(--red); margin-right:.4rem; }
+  .nav-glowora .nav-link{
+    color:var(--ink);
+    font-weight:500;
+    font-size:.95rem;
+    margin:0 .85rem;
+    position:relative;
+    padding:.3rem 0 !important;
+  }
+  .nav-glowora .nav-link.active{ color:var(--red); }
+  .nav-glowora .nav-link.active::after{
+    content:"";
+    position:absolute; left:0; bottom:-6px;
+    width:100%; height:2px; background:var(--red);
+  }
+  .nav-glowora .nav-link:hover{ color:var(--red); }
+  .icon-btn{
+    width:40px;height:40px;
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:var(--ink);
+    background:transparent;
+    border:none;
+    transition:.2s;
+    position:relative;
+  }
+  .icon-btn:hover{ background:var(--blush); color:var(--red); }
+  .cart-badge{
+    position:absolute; top:2px; right:2px;
+    background:var(--red); color:#fff;
+    font-size:.62rem; font-weight:700;
+    width:17px;height:17px; border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ===== Hero ===== */
+  .hero-section{
+    background:linear-gradient(135deg, var(--blush) 0%, #fde7ea 55%, #f8d8dd 100%);
+    position:relative;
+    padding:4.5rem 0 3rem;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--red);
+    text-transform:uppercase;
+  }
+  .hero-title{
+    font-size:3.1rem;
+    font-weight:700;
+    line-height:1.12;
+    color:var(--ink);
+  }
+  .hero-title .accent{ color:var(--red); font-style:italic; }
+  .hero-sub{
+    color:var(--ink-soft);
+    font-size:1.02rem;
+    max-width:430px;
+    margin:1.2rem 0 1.8rem;
+  }
+  .btn-glow{
+    background:var(--ink);
+    color:#fff;
+    border-radius:50px;
+    padding:.85rem 1.7rem;
+    font-weight:600;
+    font-size:.95rem;
+    border:none;
+    display:inline-flex;align-items:center;gap:.6rem;
+    transition:.25s;
+  }
+  .btn-glow:hover{ background:var(--red); color:#fff; transform:translateY(-2px); }
+  .btn-glow i{ background:var(--red); color:#fff; border-radius:50%; padding:.35rem; font-size:.8rem; }
+  .btn-glow:hover i{ background:#fff; color:var(--red); }
+
+  .btn-watch{
+    display:inline-flex; align-items:center; gap:.7rem;
+    font-weight:600; color:var(--ink); font-size:.95rem;
+  }
+  .play-circle{
+    width:42px;height:42px;border-radius:50%;
+    background:#fff; display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(179,18,44,.18);
+    color:var(--red);
+    flex-shrink:0;
+  }
+
+  .trust-row{ margin-top:3rem; }
+  .trust-item{ display:flex; align-items:flex-start; gap:.7rem; }
+  .trust-item i{ font-size:1.4rem; color:var(--red); }
+  .trust-item .t-title{ font-weight:600; font-size:.85rem; color:var(--ink); }
+  .trust-item .t-sub{ font-size:.75rem; color:var(--ink-soft); }
+
+  .hero-visual{ position:relative; min-height:430px; }
+  .hero-photo-frame{
+    width:100%; height:100%; min-height:430px;
+    border-radius:28px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 25px 60px -20px rgba(122,13,31,.35);
+  }
+  .hero-photo-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .offer-bubble{
+    position:absolute; top:14px; right:-6px;
+    width:108px;height:108px; border-radius:50%;
+    background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(122,13,31,.25);
+    border:2px dashed var(--red-soft);
+  }
+  .offer-bubble .num{ font-weight:800; font-size:1.15rem; color:var(--red); line-height:1; }
+  .offer-bubble .lbl{ font-size:.64rem; color:var(--ink-soft); margin-top:2px; }
+
+  .product-float{
+    position:absolute; bottom:-22px; left:-22px;
+    width:150px; border-radius:16px; overflow:hidden;
+    box-shadow:0 16px 35px rgba(0,0,0,.18);
+    border:5px solid #fff;
+    display:none;
+  }
+  @media(min-width:768px){ .product-float{ display:block; } }
+
+  /* ===== Section headings ===== */
+  .section-pad{ padding:4.5rem 0; }
+  .section-title{
+    font-size:2.1rem; font-weight:700; color:var(--ink);
+    text-align:center;
+  }
+  .section-title .accent{ color:var(--red); font-style:italic; }
+
+  /* ===== Categories ===== */
+  .cat-card{
+    border-radius:18px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--line);
+    transition:.3s;
+    height:100%;
+  }
+  .cat-card:hover{ transform:translateY(-6px); box-shadow:0 18px 35px -15px rgba(179,18,44,.28); border-color:var(--red-soft); }
+  .cat-img-wrap{ height:180px; overflow:hidden; background:var(--blush); }
+  .cat-img-wrap img{ width:100%; height:100%; object-fit:cover; transition:.4s; }
+  .cat-card:hover .cat-img-wrap img{ transform:scale(1.08); }
+  .cat-body{ padding:1rem 1.1rem 1.2rem; }
+  .cat-body h6{ font-weight:700; margin-bottom:.15rem; }
+  .cat-body span{ font-size:.78rem; color:var(--ink-soft); }
+
+  /* ===== Promo banner ===== */
+  .promo-banner{
+    background:linear-gradient(120deg, var(--red) 0%, var(--red-deep) 100%);
+    border-radius:26px;
+    padding:3.2rem 2.5rem;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .promo-banner::before{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:260px;height:260px;border-radius:50%;
+    background:rgba(255,255,255,.07);
+  }
+  .promo-eyebrow{
+    font-size:.78rem; font-weight:700; letter-spacing:1.5px;
+    color:#ffd8dd; text-transform:uppercase;
+  }
+  .promo-title{
+    font-size:2.1rem; font-weight:700; line-height:1.18; color:#fff;
+  }
+  .promo-title .accent{ color:#ffd8dd; font-style:italic; }
+  .promo-banner p{ color:rgba(255,255,255,.85); max-width:380px; }
+  .btn-light-pill{
+    background:#fff; color:var(--red); border-radius:50px;
+    padding:.8rem 1.6rem; font-weight:700; font-size:.92rem;
+    display:inline-flex; align-items:center; gap:.5rem; border:none;
+    transition:.25s;
+  }
+  .btn-light-pill:hover{ background:var(--ink); color:#fff; }
+  .promo-stat{ text-align:right; }
+  .promo-stat .stat-num{ font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:#fff; }
+  .promo-stat .stat-lbl{ font-size:.78rem; color:rgba(255,255,255,.8); }
+  .promo-img{ max-height:280px; object-fit:contain; }
+
+  /* ===== Bestsellers ===== */
+  .product-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+    height:100%;
+  }
+  .product-card:hover{ box-shadow:0 18px 38px -16px rgba(179,18,44,.3); transform:translateY(-5px); border-color:var(--red-soft); }
+  .product-img-wrap{ position:relative; height:220px; background:var(--blush); overflow:hidden; }
+  .product-img-wrap img{ width:100%; height:100%; object-fit:cover; transition:.4s; }
+  .product-card:hover .product-img-wrap img{ transform:scale(1.06); }
+  .wishlist-btn{
+    position:absolute; top:12px; right:12px;
+    width:34px;height:34px; border-radius:50%;
+    background:rgba(255,255,255,.92); border:none;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);
+    transition:.2s;
+  }
+  .wishlist-btn:hover{ color:var(--red); }
+  .wishlist-btn.active{ color:var(--red); }
+  .wishlist-btn.active i::before{ content:"\f415"; } /* filled heart */
+
+  .product-body{ padding:1.1rem 1.1rem 1.3rem; }
+  .product-body h6{ font-weight:600; margin-bottom:.35rem; font-size:.96rem; }
+  .stars{ color:var(--gold); font-size:.78rem; }
+  .review-count{ color:var(--ink-soft); font-size:.78rem; }
+  .price-row{ display:flex; align-items:center; justify-content:space-between; margin-top:.6rem; }
+  .price-now{ font-weight:700; color:var(--red); font-size:1.02rem; }
+  .price-old{ color:#b9a3a5; text-decoration:line-through; font-size:.85rem; margin-left:.4rem; }
+  .add-cart-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink); color:#fff; border:none;
+    display:flex;align-items:center;justify-content:center;
+    transition:.2s;
+  }
+  .add-cart-btn:hover{ background:var(--red); }
+
+  .view-all-btn{
+    border:1px solid var(--line);
+    border-radius:50px;
+    padding:.6rem 1.4rem;
+    font-weight:600;
+    font-size:.88rem;
+    color:var(--ink);
+    background:#fff;
+    transition:.2s;
+  }
+  .view-all-btn:hover{ background:var(--red); color:#fff; border-color:var(--red); }
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,.7);
+    padding:3.2rem 0 1.4rem;
+  }
+  footer h6{ color:#fff; font-weight:700; margin-bottom:1rem; }
+  footer a{ color:rgba(255,255,255,.65); display:block; margin-bottom:.55rem; font-size:.92rem; }
+  footer a:hover{ color:var(--red-soft); }
+  .footer-brand{ font-family:'Playfair Display',serif; font-weight:700; font-size:1.4rem; color:#fff; }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,.12); margin-top:2rem; padding-top:1.2rem; font-size:.82rem; text-align:center; color:rgba(255,255,255,.5); }
+  .social-circle{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#fff; margin-right:.5rem; transition:.2s;
+  }
+  .social-circle:hover{ background:var(--red); }
+
+  @media(max-width:991px){
+    .hero-title{ font-size:2.3rem; }
+    .promo-stat{ text-align:left; margin-top:1.5rem; }
+  }
+  @media(max-width:767px){
+    .hero-visual{ margin-top:2rem; min-height:320px; }
+    .hero-photo-frame{ min-height:320px; }
+    .promo-banner{ text-align:center; }
+    .promo-banner .btn-light-pill{ margin:0 auto; }
+  }
+
+  :focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
+
+  /* toast */
+  .glow-toast{
+    position:fixed; bottom:24px; right:24px; z-index:2000;
+    background:var(--ink); color:#fff; padding:.85rem 1.3rem;
+    border-radius:10px; font-size:.9rem; font-weight:500;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+    display:flex; align-items:center; gap:.6rem;
+    transform:translateY(20px); opacity:0; pointer-events:none;
+    transition:.3s;
+  }
+  .glow-toast.show{ transform:translateY(0); opacity:1; }
+  .glow-toast i{ color:var(--red-soft); }
+</style>
+
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+
+<nav class="navbar navbar-expand-lg navbar-glowora sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="#"><i class="bi bi-flower2"></i>Glowora</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav mx-auto nav-glowora mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-1">
+        <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="bi bi-search"></i></button>
+        <button class="icon-btn" aria-label="Account"><i class="bi bi-person"></i></button>
+        <button class="icon-btn" aria-label="Cart">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- search bar (toggled) -->
+  <div class="container">
+    <div id="searchBar" class="collapse">
+      <div class="pt-3 pb-1">
+        <input type="text" class="form-control" placeholder="Search for products, e.g. Vitamin C Serum...">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+
+<section class="hero-section" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-2">New Collection</p>
+        <h1 class="hero-title">Reveal Your<br><span class="accent">Natural</span> Glow</h1>
+        <p class="hero-sub">Discover skincare that enhances your natural beauty. Gentle, effective, and made for you.</p>
+        <div class="d-flex flex-wrap align-items-center gap-4">
+          <a href="#shop" class="btn-glow">Shop Now <i class="bi bi-arrow-right"></i></a>
+          <a href="#" class="btn-watch" data-bs-toggle="modal" data-bs-target="#videoModal">
+            <span class="play-circle"><i class="bi bi-play-fill"></i></span> Watch Video
+          </a>
+        </div>
+
+```
+    <div class="row trust-row g-3">
+      <div class="col-4">
+        <div class="trust-item">
+          <i class="bi bi-flower1"></i>
+          <div>
+            <div class="t-title">Natural Ingredients</div>
+            <div class="t-sub">Safe &amp; Organic</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="trust-item">
+          <i class="bi bi-patch-check"></i>
+          <div>
+            <div class="t-title">Dermatologist Tested</div>
+            <div class="t-sub">Clinically Proven</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="trust-item">
+          <i class="bi bi-heart"></i>
+          <div>
+            <div class="t-title">Cruelty Free</div>
+            <div class="t-sub">Love Animals</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="hero-visual">
+      <div class="hero-photo-frame">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=900&auto=format&fit=crop" alt="Woman applying skincare cream">
+      </div>
+      <div class="offer-bubble">
+        <div class="num">20% OFF</div>
+        <div class="lbl">For New Customers</div>
+      </div>
+      <div class="product-float">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop" alt="Glowora skincare bottles">
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ===== Shop By Categories ===== -->
+
+<section class="section-pad" id="categories">
+  <div class="container">
+    <h2 class="section-title mb-5">Shop By <span class="accent">Categories</span></h2>
+    <div class="row g-4" id="categoryGrid">
+      <div class="col-6 col-md-4 col-lg">
+        <div class="cat-card">
+          <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1556228852-80b6e988a7e0?q=80&w=400&auto=format&fit=crop" alt="Cleansers"></div>
+          <div class="cat-body"><h6>Cleansers</h6><span>12 Products</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="cat-card">
+          <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=400&auto=format&fit=crop" alt="Moisturizers"></div>
+          <div class="cat-body"><h6>Moisturizers</h6><span>18 Products</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="cat-card">
+          <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=400&auto=format&fit=crop" alt="Serums"></div>
+          <div class="cat-body"><h6>Serums</h6><span>15 Products</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="cat-card">
+          <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=400&auto=format&fit=crop" alt="Sunscreen"></div>
+          <div class="cat-body"><h6>Sunscreen</h6><span>10 Products</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="cat-card">
+          <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1598454444330-d3a48f5e1b96?q=80&w=400&auto=format&fit=crop" alt="Masks"></div>
+          <div class="cat-body"><h6>Masks</h6><span>8 Products</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Promo Banner ===== -->
+
+<section class="container mb-5">
+  <div class="promo-banner">
+    <div class="row align-items-center">
+      <div class="col-lg-5">
+        <p class="promo-eyebrow mb-2">Glow Every Day ✦</p>
+        <h2 class="promo-title">Skincare That<br><span class="accent">Loves</span> You Back</h2>
+        <p class="my-3">Flat 20% off on our best-selling products. Limited time offer!</p>
+        <a href="#shop" class="btn-light-pill">Shop Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-4 text-center my-4 my-lg-0">
+        <img src="https://images.unsplash.com/photo-1571875257727-256c39da42af?q=80&w=500&auto=format&fit=crop" class="promo-img rounded-4" alt="Glowora skincare set">
+      </div>
+      <div class="col-lg-3">
+        <div class="promo-stat mb-3">
+          <div class="stat-num">10K+</div>
+          <div class="stat-lbl">Happy Customers</div>
+        </div>
+        <div class="promo-stat">
+          <div class="stat-num">4.8</div>
+          <div class="stat-lbl">Average Rating <i class="bi bi-star-fill" style="color:#ffd8dd;"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bestsellers ===== -->
+
+<section class="section-pad pt-0" id="shop">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="section-title text-start mb-0">Our <span class="accent">Bestsellers</span></h2>
+      <a href="#" class="view-all-btn">View All</a>
+    </div>
+    <div class="row g-4" id="productGrid">
+
+```
+  <div class="col-6 col-lg-3">
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=500&auto=format&fit=crop" alt="Vitamin C Serum">
+        <button class="wishlist-btn" data-wish><i class="bi bi-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <h6>Vitamin C Serum</h6>
+        <span class="stars">★★★★<span style="color:#e8d6c0;">★</span></span>
+        <span class="review-count">(128)</span>
+        <div class="price-row">
+          <div><span class="price-now">₹899</span><span class="price-old">₹1,199</span></div>
+          <button class="add-cart-btn" data-addcart aria-label="Add to cart"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-lg-3">
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1598662957563-ee4965d4d72c?q=80&w=500&auto=format&fit=crop" alt="Hydrating Moisturizer">
+        <button class="wishlist-btn" data-wish><i class="bi bi-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <h6>Hydrating Moisturizer</h6>
+        <span class="stars">★★★★<span style="color:#e8d6c0;">★</span></span>
+        <span class="review-count">(96)</span>
+        <div class="price-row">
+          <div><span class="price-now">₹699</span><span class="price-old">₹999</span></div>
+          <button class="add-cart-btn" data-addcart aria-label="Add to cart"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-lg-3">
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=500&auto=format&fit=crop" alt="Glow Sunscreen SPF 50">
+        <button class="wishlist-btn" data-wish><i class="bi bi-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <h6>Glow Sunscreen SPF 50</h6>
+        <span class="stars">★★★★<span style="color:#e8d6c0;">★</span></span>
+        <span class="review-count">(74)</span>
+        <div class="price-row">
+          <div><span class="price-now">₹599</span><span class="price-old">₹799</span></div>
+          <button class="add-cart-btn" data-addcart aria-label="Add to cart"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-lg-3">
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=500&auto=format&fit=crop" alt="Rose Clay Mask">
+        <button class="wishlist-btn" data-wish><i class="bi bi-heart"></i></button>
+      </div>
+      <div class="product-body">
+        <h6>Rose Clay Mask</h6>
+        <span class="stars">★★★★<span style="color:#e8d6c0;">★</span></span>
+        <span class="review-count">(64)</span>
+        <div class="price-row">
+          <div><span class="price-now">₹499</span><span class="price-old">₹699</span></div>
+          <button class="add-cart-btn" data-addcart aria-label="Add to cart"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+
+<footer id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3"><i class="bi bi-flower2 text-red-soft"></i> Glowora</div>
+        <p style="max-width:300px; font-size:.92rem;">Skincare that enhances your natural beauty. Gentle, effective, and made for you.</p>
+        <div class="mt-3">
+          <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-circle"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Shop</h6>
+        <a href="#">Cleansers</a>
+        <a href="#">Moisturizers</a>
+        <a href="#">Serums</a>
+        <a href="#">Sunscreen</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <a href="#about">About Us</a>
+        <a href="#blog">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="col-lg-4">
+        <h6>Stay in the glow</h6>
+        <p style="font-size:.92rem;">Subscribe for skincare tips and early access to new launches.</p>
+        <div class="d-flex gap-2 mt-3">
+          <input type="email" class="form-control" placeholder="Your email" style="border-radius:50px;">
+          <button class="btn-glow" style="padding:.6rem 1.2rem;"><i class="bi bi-send"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Glowora. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Video Modal -->
+
+<div class="modal fade" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:18px; overflow:hidden;">
+      <div class="modal-body p-0 text-center bg-dark" style="min-height:340px; display:flex; align-items:center; justify-content:center;">
+        <p class="text-white-50 m-0 p-5">🎥 Brand video would play here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+
+<div class="glow-toast" id="glowToast"><i class="bi bi-check-circle-fill"></i><span id="toastMsg">Added to cart</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Search toggle
+  const searchToggle = document.getElementById('searchToggle');
+  const searchBar = new bootstrap.Collapse(document.getElementById('searchBar'), {toggle:false});
+  searchToggle.addEventListener('click', () => searchBar.toggle());
+
+  // Toast helper
+  const toastEl = document.getElementById('glowToast');
+  const toastMsg = document.getElementById('toastMsg');
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 2200);
+  }
+
+  // Cart count
+  let cartCount = 0;
+  const cartCountEl = document.getElementById('cartCount');
+  document.querySelectorAll('[data-addcart]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      const name = btn.closest('.product-card').querySelector('h6').textContent;
+      showToast(`${name} added to cart`);
+    });
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll('[data-wish]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.classList.toggle('active');
+      const icon = btn.querySelector('i');
+      icon.classList.toggle('bi-heart');
+      icon.classList.toggle('bi-heart-fill');
+    });
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('.nav-glowora .nav-link');
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(sec=>{
+      const top = sec.offsetTop - 120;
+      if(window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link=>{
+      link.classList.toggle('active', link.getAttribute('href') === '#'+current);
+    });
+  });
+</script>
+
+</body>
+</html>

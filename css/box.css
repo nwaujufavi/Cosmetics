@@ -1,0 +1,63 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+.pricing{
+    text-align: center;
+    padding: 70px 20px;
+}
+.pricing h1{
+    margin-bottom: 20px;
+}
+.subtitle{
+    color: grey;
+    margin-bottom: 40px;
+}
+.cards{
+      display: flex;
+      justify-content: center;
+      /* align-items: center; */
+      flex-wrap: wrap;
+      gap: 25px;
+}
+.card{
+    background-color: snow;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 50px;
+    transition: 0.3s;
+    height: 40vh;
+     box-shadow: 5px 5px 10px red;
+}
+.active{
+         background: yellow;
+         transform: scale(1.05);
+}
+.card h2{
+    margin-bottom: 10px;
+}
+.card h3{
+    margin-bottom: 15px;
+    color: #333;
+}
+.card pre{
+    margin: 5px 0;
+    color: grey;
+}
+.card button{
+        margin-top: 20px;
+        background-color: red;
+        color: snow;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+}
+.card button:hover{
+    background-color: black;
+}
+.card:hover{
+    transform: translateY(-50px);
+    /* IN TRANSFORM, it makes the box or container pop up (-)it goes up*/
+}
